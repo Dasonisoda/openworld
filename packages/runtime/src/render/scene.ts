@@ -1735,6 +1735,8 @@ export class WorldScene extends Phaser.Scene {
       }
     }
     this.paint(v)
+    // a slime split off a felled one is drawn at two thirds its kind's size
+    v.root.setScale(e.statuses.includes('split_off') ? 0.65 : 1)
     // a thing an act waits on shimmers; one who is down lies on the ground
     v.body.setAlpha(this.alphaOf(v))
     this.drawPose(v, e.boss ? undefined : e.tags.includes('body') ? 'lie' : e.pose)
