@@ -917,6 +917,18 @@
               "additionalProperties": {
                 "$ref": "#/definitions/PropValue"
               }
+            },
+            "reckon": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/Amount"
+              }
+            },
+            "statuses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           "required": [

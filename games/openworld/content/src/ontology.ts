@@ -346,6 +346,8 @@ export const STATUSES: StatusDef[] = [
   { id: 'adrenaline', name: { en: 'adrenaline', zh: '肾上腺素' }, duration: 50, every: 10 },
   // knocked senseless a moment (a Shield Bash, a Charge, actives.ts): it cannot move or strike
   { id: 'stunned', name: { en: 'stunned', zh: '眩晕' }, duration: 15, immobilize: true },
+  // a slime that came off a felled one (rules.ts combat/split): half its size, and it splits no further
+  { id: 'split_off', name: { en: 'split off', zh: '分裂体' } },
 ]
 
 import { ELEMENTS } from './elements.ts'

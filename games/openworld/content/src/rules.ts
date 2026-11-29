@@ -329,6 +329,10 @@ const DEFEAT: Effect[] = [
   { op: 'breakdown', still: true },
 ]
 
+/** The minor slimes, each of which splits in two when felled, the way Terraria's and Dragon Quest's do; the King splits by its own skill. */
+const SPLITTING = ['green_slime', 'fire_slime', 'frost_slime', 'spark_slime', 'water_slime'].map((k) => `actor/creature/slime/${k}`)
+const HALF: Amount = { prop: 'maxHp', of: 'host', mul: 0.5 }
+
 const BODIES: Rule[] = [
   rule({
     id: 'body/rise',
@@ -449,6 +453,19 @@ const BODIES: Rule[] = [
       ),
     ),
   }),
+  ...SPLITTING.map((type) =>
+    rule({
+      id: `combat/split/${type.split('/').pop()}`,
+      doc: 'A slime felled splits in two (docs/creatures.md §24): two of its kind come off it half its size, each with half its health and all its strength, then it is defeated as any creature is; one split off is defeated without splitting, and carries no piece of its own.',
+      host: { type },
+      on: 'threshold/cross',
+      tree: IF(
+        param('name', 'broken'),
+        IF(has('host', 'split_off'), DO(...DEFEAT), DO({ op: 'spawn', type, at: 'host', count: 2, statuses: ['split_off'], props: { trophyChance: 0 }, reckon: { maxHp: HALF, hp: HALF, atk: { prop: 'atk', of: 'host' } } }, ...DEFEAT)),
+        'inherit',
+      ),
+    }),
+  ),
   rule({
     id: 'combat/come-to',
     doc: 'The essential come to with half their health.',

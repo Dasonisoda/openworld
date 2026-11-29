@@ -500,3 +500,23 @@ Checks: `tools/test/fierce.test.ts` holds that the placed fierce ones are betwee
 monsters, each at thrice its level's health, half again its attack and thrice its piece's chance, named fierce in both
 languages; that every minor monster's appearance and the night walkers' carry `FIERCE`, and no other; and that an
 appearance at chance one brings a fierce wolf with those numbers and names, and at chance nought a plain one.
+## 24. Slimes split (2026-11-29)
+
+A slime felled was gone like any other monster. Now an ordinary slime splits in two when felled, as Terraria's, Dragon
+Quest's and Zelda's chuchus do: the blob you hit comes apart and the halves come on.
+
+- **Which.** The five minor slimes: green, fire, frost, spark and water. The Slime King keeps its own Split skill
+  (§10), so it does not split again when it falls.
+- **How.** Content rules.ts `combat/split/<kind>`, a rule per kind on `threshold/cross`, more specific than
+  `combat/defeat`: at `broken` it spawns two of its kind beside it and is then defeated as any creature is. The two
+  have half its maximum health (rounded), as their health and their maximum, and its attack, so a levelled slime's
+  halves are levelled too. They carry the permanent status `split_off` and `trophyChance` 0, and their own rule skips
+  the spawn, so a split-off slime is felled without splitting and never drops the kind's piece. Experience is the
+  victim's maximum health, so the two together give about what the one did.
+- **Engine.** `spawn` takes two more of the game's own fields, refused in a patch as `props` is: `reckon` (props as
+  amounts read when it is made, each a whole number) and `statuses` (applied for good).
+- **Looks.** The runtime draws a `split_off` slime at 0.65 of its kind's size (`scene.ts`).
+
+Checks: `tools/test/split.test.ts` holds that every minor slime has the rule and the King none; and, on the real
+Ford, that a fire slime of 11 health and 6 attack felled leaves two fire slimes of 6 health and 6 attack, split off,
+with no chance of a piece and a mind of their own, and that felling those two leaves none.
